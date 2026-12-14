@@ -38,3 +38,32 @@ must be read and honoured before any use of upstream material):
   documented design + partial pipeline, labelled as such.
 
 *Plan written Dec 15, 2026. Status remains: foundation — not yet built.*
+
+## Results — Dec 15, 2026 (Wave 2 build)
+
+The demonstration was built and run. Status changed from foundation to
+**Demonstration — small scale**, exactly as far as the run proves:
+
+- **Speech tools honestly ran in the workshop:** eSpeak NG (via
+  espeakng-loader 0.2.4) for speech out and Vosk 0.3.45 with
+  vosk-model-small-en-us-0.15 for speech in, fully offline, small
+  models only. No fallback road was needed.
+- **Documents:** 2 original fictional document images (clinic visit
+  guide, evacuation shelter notice) rendered with Pillow, OCR'd with
+  RapidOCR (real output in `samples/output/ocr.json`): 18 lines
+  indexed, 16 of 18 read exactly; one line garbled at low confidence
+  (0.531) and "10" read as "l0" — recorded honestly in the README.
+- **Typed questions:** 6/6 passed (expected document ranked first,
+  expected keyword in the quoted answer line).
+- **Closed-loop spoken questions:** 2/2 passed. Spoken question WAV →
+  Vosk transcript → answer from transcript → spoken answer WAV, with
+  real durations (questions 2.36 s and 1.73 s; answers 2.58 s and
+  2.95 s). Transcripts were imperfect ("what time does that leave it
+  open on saturday") but key words survived and retrieval landed on
+  the right line. Full real output: `docs/DEMO-RESULTS.md`.
+
+Ceilings that stand: the upstream textless method is not implemented
+or claimed — this demo uses OCR + ASR + TTS openly; no generative
+LLM; TF-IDF word-matching retrieval; robotic TTS and small-model ASR
+(English only); clean rendered English documents only tested; 2
+documents / 18 lines is demonstration scale, not a large corpus.
